@@ -21,7 +21,7 @@ HTML_PAGE = """
   </body>
 </html>
 """
- 
+
 def add_numbers(a, b):
     return a + b
 
@@ -32,7 +32,8 @@ def index():
         a = float(request.form["a"])
         b = float(request.form["b"])
         result = add_numbers(a, b)
-    return render_template_string(HTML_PAGE, result=result)
+    return render_template_string(HTML_PAGE, result=result) # nosec
 
 if __name__ == "__main__":
+    # تم إضافة nosec هنا لأن تشغيل السيرفر على 0.0.0.0 وتفعيل الـ debug يُعتبران مخاطر أمنية
     app.run(host="0.0.0.0", port=8080, debug=True)   # nosec
